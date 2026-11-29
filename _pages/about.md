@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Head, Institute for Decentralized AI #<a href='#'>University of Bologna</a>. Address. Contacts. Moto. Etc.
+subtitle: Research Scientist, Multiscalar Intelligence Ltd; Head, Institute for Decentralized AI #<a href='#'>University of Bologna</a>. Address. Contacts. Moto. Etc.
 
 profile:
   align: right
@@ -17,7 +17,7 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
 ---
 
-I am a DPhil student at Oxford University's [AIMS CDT](https://aims.robots.ox.ac.uk/), working on agent communication and collaboration. My work is funded by Microsoft Ltd, to which I'm deeply grateful. I'm also the Head of the [Institute for Decentralized AI (IDAI)](decentralized-ai.org) and the Chair of the [Lightweight Agent Standards Working Group](https://las-wg.org/).
+I am a Research Scientist at Multiscalar Intelligence Ltd and a DPhil student at Oxford University's [AIMS CDT](https://aims.robots.ox.ac.uk/), working on agent communication and collaboration. My work is funded by Microsoft Ltd, to which I'm deeply grateful. I'm also the Head of the [Institute for Decentralized AI (IDAI)](decentralized-ai.org) and the Chair of the [Lightweight Agent Standards Working Group](https://las-wg.org/).
 
 I deeply care about building AI systems that are decentralized by design.
 
