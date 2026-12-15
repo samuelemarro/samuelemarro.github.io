@@ -1,0 +1,176 @@
+[
+  {
+    "id": "sNmaIFBj_lkC",
+    "title": "EconSecBench: Benchmarking the Economic Security of LLM Agents",
+    "authors": "S Marro, V Rivabella, M Politi, S Salman, D Crapis, F Bianchi, P Torr",
+    "year": "2026"
+  },
+  {
+    "id": "XvxMoLDsR5gC",
+    "title": "BazaarBench: Delegation Safety in Decentralized C2C Marketplaces Run by LLM Agents",
+    "authors": "Z Wang, S Shi, J Oldfield, S Marro, J Yu, P Torr, Y Du, A Bibi",
+    "year": "2026"
+  },
+  {
+    "id": "4hFrxpcac9AC",
+    "title": "AISPA: User-Centric System Prompt Auditing for Large Language Model Applications",
+    "authors": "X Lin, S Zhu, S Yang, Z Zhang, H Zhang, Y Zhao, C Qian, T Wang, ...",
+    "year": "2026"
+  },
+  {
+    "id": "anf4URPfarAC",
+    "title": "Plan2Map: A Multimodal Benchmark for Document-Grounded Geospatial Boundary Reconstruction from Planning Records",
+    "authors": "F Degen, O Deb, J Gu, J Yu, S Marro, P Torr, J Yu",
+    "year": "2026"
+  },
+  {
+    "id": "umqufdRvDiIC",
+    "title": "Known by their actions: Fingerprinting LLM browser agents via UI traces",
+    "authors": "W Lugoloobi, S Marro, J Magomere, J Wright, C Russell",
+    "year": "2026"
+  },
+  {
+    "id": "LO7wyVUgiFcC",
+    "title": "LLM Wardens: Mitigating Adversarial Persuasion with Third-Party Conversational Oversight",
+    "authors": "L Wachowiak, SD Blain, D Williams-King, S Marro",
+    "year": "2026"
+  },
+  {
+    "id": "8d8msizDQcsC",
+    "title": "Mechanism Design Is Not Enough: Prosocial Agents for Cooperative AI",
+    "authors": "XA Huang, C Tharas, S Marro, VQ Truong, B Schölkopf, E La Malfa, Z Jin",
+    "year": "2026"
+  },
+  {
+    "id": "YohjEiUPhakC",
+    "title": "Large language models miss the multi-agent mark",
+    "authors": "E La Malfa, G La Malfa, S Marro, J Zhang, E Black, M Luck, P Torr, ...",
+    "year": "2026"
+  },
+  {
+    "id": "FAceZFleit8C",
+    "title": "Profit is the Red Team: Stress-Testing Agents in Strategic Economic Interactions",
+    "authors": "S Wang, M Politi, S Marro, D Crapis",
+    "year": "2026"
+  },
+  {
+    "id": "_FM0Bhl9EiAC",
+    "title": "Benchmarking at the Edge of Comprehension",
+    "authors": "S Marro, J Yu, E La Malfa, O Deb, J Li, Y Yang, E Abraham, S Sengupta, ...",
+    "year": "2026"
+  },
+  {
+    "id": "a9-T7VOCCH8C",
+    "title": "End-to-end PDDL Planning with Hardcoded and Dynamic Agents",
+    "authors": "E La Malfa, P Zhu, S Marro, S Bernardini, M Wooldridge",
+    "year": "2025"
+  },
+  {
+    "id": "GtLg2Ama23sC",
+    "title": "Permission manifests for web agents",
+    "authors": "S Marro, A Chan, X Ren, L Hammond, J Wright, G Wanga, T Piccardi, ...",
+    "year": "2025"
+  },
+  {
+    "id": "bz8QjSJIRt4C",
+    "title": "Full-stack alignment: co-aligning AI and institutions with thick models of value",
+    "authors": "J Edelman, T Zhi-Xuan, R Lowe, O Klingefjord, V Wang-Mascianica, ...",
+    "year": "2025"
+  },
+  {
+    "id": "9pM33mqn1YgC",
+    "title": "An end-to-end planning framework with agentic llms and pddl",
+    "authors": "E La Malfa, P Zhu, S Marro, S Bernardini, M Wooldridge",
+    "year": "2025"
+  },
+  {
+    "id": "kh2fBNsKQNwC",
+    "title": "LLM Agents Are the Antidote to Walled Gardens",
+    "authors": "S Marro, P Torr",
+    "year": "2025"
+  },
+  {
+    "id": "86PQX7AUzd4C",
+    "title": "Language Models Are Implicitly Continuous",
+    "authors": "S Marro, D Evangelista, XA Huang, E La Malfa, M Lombardi, ...",
+    "year": "2025"
+  },
+  {
+    "id": "PVjk1bu6vJQC",
+    "title": "Code simulation as a proxy for high-order tasks in large language models",
+    "authors": "E La Malfa, C Weinhuber, O Torre, F Lin, XA Huang, S Marro, A Cohn, ...",
+    "year": "2025"
+  },
+  {
+    "id": "5qfkUJPXOUwC",
+    "title": "Jailbreaking large language models in infinitely many ways",
+    "authors": "O Goldstein, E La Malfa, F Drinkall, S Marro, M Wooldridge",
+    "year": "2025"
+  },
+  {
+    "id": "hCrLmN-GePgC",
+    "title": "Authenticated delegation and authorized ai agents",
+    "authors": "T South, S Marro, T Hardjono, R Mahari, CD Whitney, D Greenwood, ...",
+    "year": "2025"
+  },
+  {
+    "id": "Ug5p-4gJ2f0C",
+    "title": "A notion of complexity for theory of mind via discrete world models",
+    "authors": "XA Huang, E La Malfa, S Marro, A Asperti, AG Cohn, MJ Wooldridge",
+    "year": "2024"
+  },
+  {
+    "id": "edDO8Oi4QzsC",
+    "title": "A scalable communication protocol for networks of large language models",
+    "authors": "S Marro, E La Malfa, J Wright, G Li, N Shadbolt, M Wooldridge, P Torr",
+    "year": "2024"
+  },
+  {
+    "id": "0N-VGjzr574C",
+    "title": "MAMKit: A comprehensive multimodal argument mining toolkit",
+    "authors": "E Mancini, F Ruggeri, S Colamonaco, A Zecca, S Marro, P Torroni",
+    "year": "2024"
+  },
+  {
+    "id": "XoXfffV-tXoC",
+    "title": "Code simulation challenges for large language models",
+    "authors": "E La Malfa, C Weinhuber, O Torre, F Lin, S Marro, A Cohn, N Shadbolt, ...",
+    "year": "2024"
+  },
+  {
+    "id": "foquWX3nUaYC",
+    "title": "Image embedding for denoising generative models: A. Asperti et al.",
+    "authors": "A Asperti, D Evangelista, S Marro, F Merizzi",
+    "year": "2023"
+  },
+  {
+    "id": "q3CdL3IzO_QC",
+    "title": "Computational asymmetries in robust classification",
+    "authors": "S Marro, M Lombardi",
+    "year": "2023"
+  },
+  {
+    "id": "HbR8gkJAVGIC",
+    "title": "Green nfts: A study on the environmental impact of cryptoart technologies",
+    "authors": "S Marro, L Donno",
+    "year": "2022"
+  },
+  {
+    "id": "NXb4pA-qfm4C",
+    "title": "Position: LLM Agents Are the Antidote to Walled Gardens",
+    "authors": "S Marro, P Torr",
+    "year": ""
+  },
+  {
+    "id": "ClCfbGk0d_YC",
+    "title": "Asymmetries in Adversarial Settings",
+    "authors": "S Marro",
+    "year": ""
+  },
+  {
+    "id": "FPJr55Dyh1AC",
+    "title": "On Autoregressivity in Generative Models",
+    "authors": "S Marro",
+    "year": ""
+  }
+]

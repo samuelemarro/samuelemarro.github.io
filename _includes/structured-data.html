@@ -1,0 +1,91 @@
+{%- assign home_url = '/' | absolute_url -%}
+{%- assign person_id = home_url | append: '#person' -%}
+{%- if page.url == '/' %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "{{ home_url }}#website",
+    "url": {{ home_url | jsonify }},
+    "name": {{ site_name | jsonify }},
+    "author": { "@id": {{ person_id | jsonify }} }
+  }
+</script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": {{ home_url | jsonify }},
+    "isPartOf": { "@id": "{{ home_url }}#website" },
+    "mainEntity": {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ author_name | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "email": {{ site.email | jsonify }},
+      "jobTitle": "AI Research Scientist",
+      "description": {{ description | jsonify }},
+      "image": {{ page.profile.image | prepend: '/assets/img/' | absolute_url | jsonify }},
+      "nationality": { "@type": "Country", "name": "Italy" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Bologna" },
+      "sameAs": [
+        "https://orcid.org/{{ site.orcid_id }}",
+        "https://scholar.google.com/citations?user={{ site.scholar_userid }}",
+        "https://github.com/{{ site.github_username }}",
+        "https://www.linkedin.com/in/{{ site.linkedin_username }}",
+        "https://x.com/{{ site.twitter_username }}"
+      ],
+      "affiliation": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Oxford",
+          "url": "https://www.ox.ac.uk/"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://decentralized-ai.org/#organization",
+          "name": "Institute for Decentralized AI",
+          "url": "https://decentralized-ai.org/"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://multiscalar.ai/#organization",
+          "name": "Multiscalar Intelligence Ltd",
+          "url": "https://multiscalar.ai/"
+        }
+      ],
+      "worksFor": [
+        { "@id": "https://multiscalar.ai/#organization" },
+        { "@id": "https://decentralized-ai.org/#organization" }
+      ],
+      "knowsAbout": [
+        "Multi-agent AI systems",
+        "AI agent communication",
+        "AI agent economic security",
+        "AI agent authentication",
+        "Automated negotiation",
+        "AI evaluation",
+        "Decentralized artificial intelligence"
+      ]
+    }
+  }
+</script>
+{%- elsif page.collection == 'posts' %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ description | jsonify }},
+    "url": {{ page_url | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "author": {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ author_name | jsonify }},
+      "url": {{ home_url | jsonify }}
+    },
+    "isPartOf": { "@id": "{{ home_url }}#website" }
+  }
+</script>
+{%- endif %}

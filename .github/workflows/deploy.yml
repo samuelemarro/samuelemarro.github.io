@@ -1,6 +1,9 @@
 name: deploy
 
 on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
   push:
     branches:
       - master
@@ -12,6 +15,8 @@ on:
 
 jobs:
   deploy:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
@@ -36,7 +41,19 @@ jobs:
           echo "::set-output name=SRC_BRANCH::${GITHUB_REF#refs/heads/}"
         fi
         echo "::set-output name=DEPLOY_BRANCH::gh-pages"
-    - name: Deploy website 
+    - name: Refresh publications from Google Scholar
+      id: scholar
+      if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      run: |
+        bundle exec ruby bin/sync-scholar.rb
+        if ! git diff --quiet -- _data/publications.json; then
+          git add _data/publications.json
+          git commit -m "Refresh Google Scholar publications"
+          git push origin HEAD:"$GITHUB_REF"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+        fi
+    - name: Deploy website
+      if: github.event_name != 'schedule' || steps.scholar.outputs.changed == 'true'
       run:  yes | bash bin/deploy --verbose ${{ steps.setup.outputs.NO_PUSH }}
                     --src ${{ steps.setup.outputs.SRC_BRANCH }} 
                     --deploy ${{ steps.setup.outputs.DEPLOY_BRANCH }} 

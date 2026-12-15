@@ -6,10 +6,9 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Samuele
 middle_name:
 last_name: Marro
-email: marrosamuele@gmail.com
-description: # the ">" symbol means to ignore newlines until "footer_text:"
+email: samuele@decentralized-ai.org
+description: Samuele Marro is an AI research scientist at Multiscalar Intelligence, Head of the Institute for Decentralized AI, and a DPhil student at Oxford.
 footer_text: #
-keywords: adversarial-attack, artificial-intelligence, machine-learning  # add your own keywords or leave empty
 
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: icon.svg  # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
@@ -56,8 +55,8 @@ max_width: 800px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: /assets/social/samuele-marro.png # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Social integration

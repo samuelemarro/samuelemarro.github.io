@@ -1,0 +1,34 @@
+---
+layout: page
+title: publications
+permalink: /publications/
+description: Samuele Marro’s publications, grouped by year.
+---
+
+<p><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a></p>
+
+{% assign years = site.data.publications | group_by: "year" %}
+{% for group in years %}
+  {% if group.name == blank %}{% continue %}{% endif %}
+  <h2>{{ group.name | escape }}</h2>
+  {% for paper in group.items %}
+    {% assign venue = site.data.publication_venues[paper.id] %}
+    <p id="{{ paper.id }}" class="publication-entry" itemscope itemtype="https://schema.org/ScholarlyArticle">
+      <a class="paper-title" itemprop="url" href="https://scholar.google.com/citations?view_op=view_citation&amp;user={{ site.scholar_userid }}&amp;citation_for_view={{ site.scholar_userid }}:{{ paper.id }}"><span itemprop="name">{{ paper.title | escape }}</span></a>
+      {% if venue %}
+        <a class="paper-venue" href="{{ venue.url | escape }}">{{ venue.label | escape }}</a>
+      {% endif %}
+      <span class="paper-authors">
+        {%- assign authors = paper.authors | split: ", " -%}
+        {%- for author in authors -%}
+          {%- unless forloop.first %}, {% endunless -%}
+          {%- if author == "S Marro" or author == "Samuele Marro" -%}
+            <strong class="font-weight-bold">{{ author | escape }}</strong>
+          {%- else -%}
+            {{ author | escape }}
+          {%- endif -%}
+        {%- endfor -%}
+      </span>
+    </p>
+  {% endfor %}
+{% endfor %}
