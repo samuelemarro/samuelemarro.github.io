@@ -5,55 +5,59 @@ on:
     - cron: '17 6 * * 1'
   workflow_dispatch:
   push:
-    branches:
-      - master
-      - main
+    branches: [master, main]
   pull_request:
-    branches:
-      - master
-      - main
+    branches: [master, main]
 
+permissions:
+  contents: read
+
+# GitHub Pages builds master directly. Validate source changes without writing
+# to the repository or publishing an unused gh-pages branch.
 jobs:
-  deploy:
+  build:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Build production site
+        run: JEKYLL_ENV=production bundle exec jekyll build
+
+  refresh:
+    if: >-
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
+      github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+      pages: write
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
-    - name: Setup Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: '3.0.2'
-        bundler-cache: true
-    - name: Install deps
-      run: |
-        npm install -g mermaid.cli
-    - name: Setup deploy options
-      id: setup
-      run: |
-        git config --global user.name "GitHub Action"
-        git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        if [[ ${GITHUB_REF} = refs/pull/*/merge ]]; then # pull request
-          echo "::set-output name=SRC_BRANCH::${GITHUB_HEAD_REF}"
-          echo "::set-output name=NO_PUSH::--no-push"
-        elif [[ ${GITHUB_REF} = refs/heads/* ]]; then # branch, e.g. master, source etc
-          echo "::set-output name=SRC_BRANCH::${GITHUB_REF#refs/heads/}"
-        fi
-        echo "::set-output name=DEPLOY_BRANCH::gh-pages"
-    - name: Refresh publications from Google Scholar
-      id: scholar
-      if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-      run: |
-        bundle exec ruby bin/sync-scholar.rb
-        if ! git diff --quiet -- _data/publications.json; then
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Refresh publications from Google Scholar
+        run: bundle exec ruby bin/sync-scholar.rb
+      - name: Validate and publish changed publications
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- _data/publications.json; then
+            echo "Publications are up to date."
+            exit 0
+          fi
+          JEKYLL_ENV=production bundle exec jekyll build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add _data/publications.json
           git commit -m "Refresh Google Scholar publications"
-          git push origin HEAD:"$GITHUB_REF"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-        fi
-    - name: Deploy website
-      if: github.event_name != 'schedule' || steps.scholar.outputs.changed == 'true'
-      run:  yes | bash bin/deploy --verbose ${{ steps.setup.outputs.NO_PUSH }}
-                    --src ${{ steps.setup.outputs.SRC_BRANCH }} 
-                    --deploy ${{ steps.setup.outputs.DEPLOY_BRANCH }} 
+          git push origin "HEAD:$GITHUB_REF"
+          # A push with GITHUB_TOKEN does not trigger a branch-based Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
