@@ -13,10 +13,18 @@ description: Samuele Marro’s publications, grouped by year.
   <h2>{{ group.name | escape }}</h2>
   {% for paper in group.items %}
     {% assign venue = site.data.publication_venues[paper.id] %}
-    <p id="{{ paper.id }}" class="publication-entry" itemscope itemtype="https://schema.org/ScholarlyArticle">
+    {% assign identifier = site.data.publication_identifiers[paper.id] %}
+    <p id="{{ paper.id }}" class="publication-entry" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="{{ page.url | absolute_url }}#{{ paper.id }}">
+      <meta itemprop="datePublished" content="{{ paper.year | escape }}">
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="{{ '/' | absolute_url }}#person">
+        <meta itemprop="name" content="{{ site.first_name | escape }} {{ site.last_name | escape }}">
+      </span>
+      {% if identifier %}
+        <link itemprop="identifier" href="{{ identifier | escape }}">
+      {% endif %}
       <a class="paper-title" itemprop="url" href="https://scholar.google.com/citations?view_op=view_citation&amp;user={{ site.scholar_userid }}&amp;citation_for_view={{ site.scholar_userid }}:{{ paper.id }}"><span itemprop="name">{{ paper.title | escape }}</span></a>
       {% if venue %}
-        <a class="paper-venue" href="{{ venue.url | escape }}">{{ venue.label | escape }}</a>
+        <a class="paper-venue" href="{{ venue.url | escape }}" itemprop="isPartOf" itemscope itemtype="https://schema.org/CreativeWork"><span itemprop="name">{{ venue.label | escape }}</span></a>
       {% endif %}
       <span class="paper-authors">
         {%- assign authors = paper.authors | split: ", " -%}

@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Research Scientist, Multiscalar Intelligence; Head, Institute for Decentralized AI #<a href='#'>University of Bologna</a>. Address. Contacts. Moto. Etc.
+subtitle: Head, Institute for Decentralized AI; Research Scientist, Multiscalar Intelligence #<a href='#'>University of Bologna</a>. Address. Contacts. Moto. Etc.
 
 profile:
   align: right
@@ -18,12 +18,12 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
 ---
 
-I am a Research Scientist at [Multiscalar Intelligence](https://multiscalar.ai/) and the Head of the [Institute for Decentralized AI](https://decentralized-ai.org).
+I am the Head of the [Institute for Decentralized AI](https://decentralized-ai.org) and a Research Scientist at [Multiscalar Intelligence](https://multiscalar.ai/).
 My research focuses on multi-agent security, cybersecurity, automated protocol design, and AI safety.
 
-At Multiscalar, a lab that studies economic intelligence, I work on economic security and how we can build safe and decentralized agent economies.
-
 At IDAI, a non-profit institute that studies the intersection of power concentration and AI, I work on automated protocol design, power-diffusing technologies, and multi-agent security and alignment.
+
+At Multiscalar, a lab that studies economic intelligence, I work on economic security and how we can build safe and decentralized agent economies.
 
 I am also a DPhil student at the University of Oxford (funded by Microsoft Ltd, working under [Philip Torr](https://eng.ox.ac.uk/people/philip-torr)) and the Chair of the [Lightweight Agent Standards Working Group](https://las-wg.org/).
 

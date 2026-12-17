@@ -23,7 +23,7 @@
       "name": {{ author_name | jsonify }},
       "url": {{ home_url | jsonify }},
       "email": {{ site.email | jsonify }},
-      "jobTitle": "AI Research Scientist",
+      "jobTitle": ["Head of the Institute for Decentralized AI", "AI Research Scientist"],
       "description": {{ description | jsonify }},
       "image": {{ page.profile.image | prepend: '/assets/img/' | absolute_url | jsonify }},
       "nationality": { "@type": "Country", "name": "Italy" },
@@ -38,6 +38,7 @@
       "affiliation": [
         {
           "@type": "CollegeOrUniversity",
+          "@id": "{{ home_url }}#oxford",
           "name": "University of Oxford",
           "url": "https://www.ox.ac.uk/"
         },
@@ -49,15 +50,34 @@
         },
         {
           "@type": "Organization",
-          "@id": "https://multiscalar.ai/#organization",
-          "name": "Multiscalar Intelligence Ltd",
-          "url": "https://multiscalar.ai/"
+          "@id": "https://las-wg.org/#organization",
+          "name": "Lightweight Agent Standards Working Group",
+          "url": "https://las-wg.org/"
         }
       ],
-      "worksFor": [
-        { "@id": "https://multiscalar.ai/#organization" },
-        { "@id": "https://decentralized-ai.org/#organization" }
+      "worksFor": { "@id": "https://decentralized-ai.org/#organization" },
+      "memberOf": [
+        {
+          "@type": "OrganizationRole",
+          "roleName": "Head",
+          "memberOf": { "@id": "https://decentralized-ai.org/#organization" }
+        },
+        {
+          "@type": "OrganizationRole",
+          "roleName": "DPhil student",
+          "memberOf": { "@id": "{{ home_url }}#oxford" }
+        },
+        {
+          "@type": "OrganizationRole",
+          "roleName": "Chair",
+          "memberOf": { "@id": "https://las-wg.org/#organization" }
+        }
       ],
+      "http://www.wikidata.org/prop/direct/P184": {
+        "@type": "Person",
+        "@id": "https://eng.ox.ac.uk/people/philip-torr",
+        "name": "Philip Torr"
+      },
       "knowsAbout": [
         "Multi-agent AI systems",
         "AI agent communication",
@@ -65,7 +85,12 @@
         "AI agent authentication",
         "Automated negotiation",
         "AI evaluation",
-        "Decentralized artificial intelligence"
+        "Decentralized artificial intelligence",
+        "Cybersecurity",
+        "AI safety",
+        "Automated protocol design",
+        "Economic security",
+        "Power concentration in AI"
       ]
     }
   }

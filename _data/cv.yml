@@ -4,7 +4,7 @@
   - name: Full Name
     value: Samuele Marro
   - name: Position
-    value: Research Scientist @ Multiscalar Intelligence Ltd; Head @ IDAI
+    value: Head @ IDAI; Research Scientist @ Multiscalar Intelligence Ltd
   - name: Location
     value: Oxford, UK
   - name: Email
@@ -14,13 +14,10 @@
   - name: GitHub
     value: samuelemarro
   - name: Profile
-    value: I'm a Research Scientist at Multiscalar Intelligence Ltd and a PhD student at Oxford under Philip Torr. I also run the Institute for Decentralized AI, a joint Oxford-Stanford research institute. The institute is funded by 1M USD in grants by OpenAI, Anthropic, Google, Microsoft, and the UK ARIA. I lead a team of 15 people to build the new generation of successfully decentralized AI systems.
+    value: I head the Institute for Decentralized AI, a joint Oxford-Stanford research institute. The institute is funded by 1M USD in grants by OpenAI, Anthropic, Google, Microsoft, and the UK ARIA. I lead a team of 15 people to build the new generation of successfully decentralized AI systems. I'm also a Research Scientist at Multiscalar Intelligence Ltd and a PhD student at Oxford under Philip Torr.
 - title: Research Experience
   type: time_table
   contents:
-  - title: Research Scientist
-    institution: Multiscalar Intelligence Ltd
-    year: Aug 2026 - Present
   - title: Head
     institution: Institute for Decentralized AI
     year: Aug 2025 - Present
@@ -28,6 +25,9 @@
     - Head of a research institute focused on security and infrastructure for decentralized and distributed AI systems.
     - 'Two main units: Oxford and Stanford.'
     - Funded by the AI Safety Fund and the Cosmos Institute.
+  - title: Research Scientist
+    institution: Multiscalar Intelligence Ltd
+    year: Aug 2026 - Present
   - title: PhD Research Intern
     institution: Microsoft Applied Sciences
     year: May 2026 - Jul 2026
