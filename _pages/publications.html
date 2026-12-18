@@ -21,8 +21,10 @@ description: Samuele Marro’s publications, grouped by year.
       </span>
       {% if identifier %}
         <link itemprop="identifier" href="{{ identifier | escape }}">
+        <a class="paper-title" itemprop="url" href="{{ identifier | escape }}"><span itemprop="name">{{ paper.title | escape }}</span></a>
+      {% else %}
+        <span class="paper-title" itemprop="name">{{ paper.title | escape }}</span>
       {% endif %}
-      <a class="paper-title" itemprop="url" href="https://scholar.google.com/citations?view_op=view_citation&amp;user={{ site.scholar_userid }}&amp;citation_for_view={{ site.scholar_userid }}:{{ paper.id }}"><span itemprop="name">{{ paper.title | escape }}</span></a>
       {% if venue %}
         <a class="paper-venue" href="{{ venue.url | escape }}" itemprop="isPartOf" itemscope itemtype="https://schema.org/CreativeWork"><span itemprop="name">{{ venue.label | escape }}</span></a>
       {% endif %}
