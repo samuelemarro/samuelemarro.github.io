@@ -484,6 +484,31 @@ footer.sticky-bottom {
     margin-top: 0.2rem;
     font-size: 0.95em;
   }
+
+  .paper-abstract {
+    summary {
+      display: list-item;
+      width: fit-content;
+      margin-top: 0.15rem;
+      padding: 0.25rem 0;
+      cursor: pointer;
+      color: var(--global-theme-color);
+      font-size: 0.9rem;
+      font-weight: 500;
+
+      &:hover, &:focus-visible {
+        text-decoration: underline;
+      }
+    }
+
+    p {
+      margin: 0.35rem 0 0;
+      padding-left: 1rem;
+      border-left: 2px solid var(--global-theme-color);
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+  }
 }
 
 .publications {

@@ -14,7 +14,8 @@ description: Samuele Marro’s publications, grouped by year.
   {% for paper in group.items %}
     {% assign venue = site.data.publication_venues[paper.id] %}
     {% assign identifier = site.data.publication_identifiers[paper.id] %}
-    <p id="{{ paper.id }}" class="publication-entry" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="{{ page.url | absolute_url }}#{{ paper.id }}">
+    {% assign abstract = site.data.publication_abstracts[paper.id] %}
+    <div id="{{ paper.id }}" class="publication-entry" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="{{ page.url | absolute_url }}#{{ paper.id }}">
       <meta itemprop="datePublished" content="{{ paper.year | escape }}">
       <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="{{ '/' | absolute_url }}#person">
         <meta itemprop="name" content="{{ site.first_name | escape }} {{ site.last_name | escape }}">
@@ -39,6 +40,12 @@ description: Samuele Marro’s publications, grouped by year.
           {%- endif -%}
         {%- endfor -%}
       </span>
-    </p>
+      {% if abstract %}
+        <details class="paper-abstract">
+          <summary>Abstract<span class="sr-only"> for {{ paper.title | escape }}</span></summary>
+          <p itemprop="abstract">{{ abstract | escape }}</p>
+        </details>
+      {% endif %}
+    </div>
   {% endfor %}
 {% endfor %}
