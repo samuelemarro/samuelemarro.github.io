@@ -80,11 +80,14 @@
       },
       "knowsAbout": [
         "Multi-agent AI systems",
+        "Multi-agent security",
+        "Agent economies",
         "AI agent communication",
         "AI agent economic security",
         "AI agent authentication",
         "Automated negotiation",
         "AI evaluation",
+        "AI agent benchmarking",
         "Decentralized artificial intelligence",
         "Cybersecurity",
         "AI safety",
@@ -93,6 +96,23 @@
         "Power concentration in AI"
       ]
     }
+  }
+</script>
+{%- elsif page.topics %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": {{ page_url | jsonify }},
+    "name": {{ page_title | jsonify }},
+    "description": {{ description | jsonify }},
+    "author": { "@id": {{ person_id | jsonify }} },
+    "isPartOf": { "@id": "{{ home_url }}#website" },
+    "about": [
+      {% for topic in page.topics %}
+      { "@type": "Thing", "name": {{ topic | jsonify }} }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
   }
 </script>
 {%- elsif page.collection == 'posts' %}
